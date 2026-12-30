@@ -1,0 +1,60 @@
+enable
+configure terminal
+hostname RouterA
+no ip domain-lookup
+service password-encryption
+enable secret AndEna2026
+banner motd #Acceso solo personal autorizado - andres.com#
+line console 0
+ password AndCon2026
+ login
+ exit
+line vty 0 15
+ password AndVty2026
+ login
+ exit
+ip domain-name andres.com
+ip name-server 42.0.0.100
+ipv6 unicast-routing
+ip dhcp excluded-address 42.0.0.1 42.0.0.9
+ip dhcp excluded-address 42.0.0.100
+ip dhcp pool LAN-A
+ network 42.0.0.0 255.0.0.0
+ default-router 42.0.0.1
+ dns-server 42.0.0.100
+ domain-name andres.com
+ exit
+ipv6 dhcp pool LAN-A-V6
+ address prefix 2001:DB8:42::/64 lifetime 172800 86400
+ dns-server 2001:DB8:42::100
+ domain-name andres.com
+ exit
+ipv6 router rip RIPNG
+ exit
+interface GigabitEthernet0/0
+ description LAN A - Switch A (G a G)
+ ip address 42.0.0.1 255.0.0.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:42::1/64
+ ipv6 nd managed-config-flag
+ ipv6 dhcp server LAN-A-V6
+ ipv6 rip RIPNG enable
+ no shutdown
+ exit
+interface Serial0/0/0
+ description Enlace serial a RouterB (S a S)
+ ip address 98.0.0.1 255.0.0.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:98::1/64
+ ipv6 rip RIPNG enable
+ no shutdown
+ exit
+router rip
+ version 2
+ no auto-summary
+ network 42.0.0.0
+ network 98.0.0.0
+ exit
+end
+copy running-config startup-config
+

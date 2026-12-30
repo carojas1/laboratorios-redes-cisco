@@ -1,0 +1,45 @@
+COPIA 3 - DOMINIO rojas.com
+=====================================
+
+Claves (todas cifradas con service password-encryption)
+  Consola: RojCon2026   Enable secret: RojEna2026   VTY: RojVty2026
+  Correo de los usuarios: Roj2026
+
+Direccionamiento
+  Red A  IPv4 19.0.0.0/8        IPv6 2001:DB8:19::/64
+  Serial IPv4 121.0.0.0/8       IPv6 2001:DB8:121::/64
+  Red B  IPv4 177.29.0.0/16      IPv6 2001:DB8:177::/64
+
+Equipo        Interfaz   IPv4                IPv6
+RouterA       G0/0       19.0.0.1/8          2001:DB8:19::1/64  (FE80::1)
+RouterA       S0/0/0     121.0.0.1/8         2001:DB8:121::1/64
+RouterB       S0/0/0     121.0.0.2/8         2001:DB8:121::2/64
+RouterB       G0/0       177.29.0.1/16       2001:DB8:177::1/64 (FE80::2)
+SwitchA       VLAN1      19.0.0.2/8          -
+SwitchB       VLAN1      177.29.0.2/16       -
+Servidor      Fa0        19.0.0.100/8        2001:DB8:19::100/64  (estatica)
+PCs y celular            DHCP (IPv4)         DHCPv6 (automatica)
+
+Servicios del servidor (19.0.0.100)
+  DNS:  rojas.com, www.rojas.com, mail.rojas.com  ->  19.0.0.100  y  2001:DB8:19::100
+  HTTP y HTTPS: index.html (hoja de vida)
+  EMAIL (SMTP/POP3) dominio rojas.com, servidor mail.rojas.com
+
+Cuentas de correo (clave Roj2026)
+  PC1-A    christian@rojas.com
+  PC2-A    soporte@rojas.com
+  PC1-B    profesor@rojas.com
+  PC2-B    ventas@rojas.com
+  Celular  andres@rojas.com
+
+Enrutamiento: RIPv2 para IPv4 y RIPng (proceso RIPNG) para IPv6.
+DHCP IPv4 en cada router (pool LAN-A / LAN-B) y DHCPv6 con estado
+(pool LAN-A-V6 / LAN-B-V6 + ipv6 nd managed-config-flag).
+
+Pruebas
+  PC> ipconfig /all          (ver IP por DHCP y DHCPv6)
+  PC> ping www.rojas.com
+  PC> ping 2001:DB8:19::100
+  Navegador: http://www.rojas.com   https://www.rojas.com
+  Router# show ip route / show ipv6 route / show ipv6 dhcp binding
+  Router# show ip dhcp binding / show running-config

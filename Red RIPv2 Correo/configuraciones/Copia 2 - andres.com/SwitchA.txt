@@ -1,0 +1,23 @@
+enable
+configure terminal
+hostname SwitchA
+no ip domain-lookup
+service password-encryption
+enable secret AndEna2026
+banner motd #Acceso solo personal autorizado - andres.com#
+line console 0
+ password AndCon2026
+ login
+ exit
+line vty 0 15
+ password AndVty2026
+ login
+ exit
+interface vlan 1
+ ip address 42.0.0.2 255.0.0.0
+ no shutdown
+ exit
+ip default-gateway 42.0.0.1
+end
+copy running-config startup-config
+

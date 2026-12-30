@@ -1,0 +1,45 @@
+COPIA 1 - DOMINIO christian.com
+=====================================
+
+Claves (todas cifradas con service password-encryption)
+  Consola: ChrCon2026   Enable secret: ChrEna2026   VTY: ChrVty2026
+  Correo de los usuarios: Chr2026
+
+Direccionamiento
+  Red A  IPv4 87.0.0.0/8        IPv6 2001:DB8:87::/64
+  Serial IPv4 113.0.0.0/8       IPv6 2001:DB8:113::/64
+  Red B  IPv4 163.47.0.0/16      IPv6 2001:DB8:163::/64
+
+Equipo        Interfaz   IPv4                IPv6
+RouterA       G0/0       87.0.0.1/8          2001:DB8:87::1/64  (FE80::1)
+RouterA       S0/0/0     113.0.0.1/8         2001:DB8:113::1/64
+RouterB       S0/0/0     113.0.0.2/8         2001:DB8:113::2/64
+RouterB       G0/0       163.47.0.1/16       2001:DB8:163::1/64 (FE80::2)
+SwitchA       VLAN1      87.0.0.2/8          -
+SwitchB       VLAN1      163.47.0.2/16       -
+Servidor      Fa0        87.0.0.100/8        2001:DB8:87::100/64  (estatica)
+PCs y celular            DHCP (IPv4)         DHCPv6 (automatica)
+
+Servicios del servidor (87.0.0.100)
+  DNS:  christian.com, www.christian.com, mail.christian.com  ->  87.0.0.100  y  2001:DB8:87::100
+  HTTP y HTTPS: index.html (hoja de vida)
+  EMAIL (SMTP/POP3) dominio christian.com, servidor mail.christian.com
+
+Cuentas de correo (clave Chr2026)
+  PC1-A    christian@christian.com
+  PC2-A    soporte@christian.com
+  PC1-B    profesor@christian.com
+  PC2-B    ventas@christian.com
+  Celular  andres@christian.com
+
+Enrutamiento: RIPv2 para IPv4 y RIPng (proceso RIPNG) para IPv6.
+DHCP IPv4 en cada router (pool LAN-A / LAN-B) y DHCPv6 con estado
+(pool LAN-A-V6 / LAN-B-V6 + ipv6 nd managed-config-flag).
+
+Pruebas
+  PC> ipconfig /all          (ver IP por DHCP y DHCPv6)
+  PC> ping www.christian.com
+  PC> ping 2001:DB8:87::100
+  Navegador: http://www.christian.com   https://www.christian.com
+  Router# show ip route / show ipv6 route / show ipv6 dhcp binding
+  Router# show ip dhcp binding / show running-config

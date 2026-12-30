@@ -1,0 +1,23 @@
+enable
+configure terminal
+hostname SwitchB
+no ip domain-lookup
+service password-encryption
+enable secret RojEna2026
+banner motd #Acceso solo personal autorizado - rojas.com#
+line console 0
+ password RojCon2026
+ login
+ exit
+line vty 0 15
+ password RojVty2026
+ login
+ exit
+interface vlan 1
+ ip address 177.29.0.2 255.255.0.0
+ no shutdown
+ exit
+ip default-gateway 177.29.0.1
+end
+copy running-config startup-config
+
